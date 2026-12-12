@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Resolver-TNG
 """Built-in KIRO Macropad presets (4 layers x 3x4 matrix + encoder + VialRGB)."""
 
 from __future__ import annotations

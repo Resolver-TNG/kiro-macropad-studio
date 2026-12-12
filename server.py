@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Resolver-TNG
 """Unofficial Configurator for Kiro 10-Key Macropad (Mir T10+) — Localhost-only Vial HID bridge & Web UI."""
 
 from __future__ import annotations

@@ -66,3 +66,19 @@ USB HID マクロパッドは任意のキー入力・マクロを書き込める
   - [QMK Firmware](https://qmk.fm/)
   - [Vial](https://get.vial.today/)
 - ライセンス: **GNU General Public License v2.0 or later (`GPL-2.0-or-later`)** — 詳細は [LICENSE](LICENSE) を参照してください。
+
+---
+
+## ライセンス告知 / License notice
+
+Copyright (C) 2026 Resolver-TNG
+
+このプログラムはフリーソフトウェアです。Free Software Foundation が公表した **GNU General Public License のバージョン 2、または(お好みで)それ以降のいずれかのバージョン** の条項に従って、再配布および/または改変することができます。
+
+このプログラムは有用であることを願って配布されていますが、**いかなる保証もありません**。商品性や特定目的への適合性についての黙示の保証も含みません。詳細は GNU General Public License を参照してください。
+
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program (see [LICENSE](LICENSE)); if not, see <https://www.gnu.org/licenses/>.

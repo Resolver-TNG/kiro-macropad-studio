@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Resolver-TNG
 """Windows native Raw HID transport and Vial Protocol v6 driver (zero external dependencies)."""
 
 from __future__ import annotations
