@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# User-specific device backups & profiles (may contain device UIDs or custom macros)
+backups/*.json
+profiles/*.json
+!backups/.gitkeep
+!profiles/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="kiro-session-token" content="__KIRO_SESSION_TOKEN__" />
+  <title>KIRO Macropad Studio (Unofficial)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="32" height="32">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#9046FF" />
+          <path d="M20 8c-6.2 0-10.4 4.3-10.4 10.6 0 2.6-.7 5.2-2 7.2-.4.6.1 1.4.8 1.2 1.8-.5 3.1-1.3 4.2-2.4.4.8 1.3 2.8 3.2 2.8 1.7 0 2.7-1.4 3.4-2.4.8 1.2 2 2.4 3.8 2.4 2.1 0 3.3-1.6 3.8-2.8 1.2 1 2.7 1.6 4.1 1.9.7.1 1.2-.6.8-1.2-1.4-2-2.1-4.7-2.1-8.7C29.6 12.3 26.2 8 20 8z" fill="#FFFFFF" />
+          <rect x="15.2" y="14.5" width="3.2" height="5.8" rx="1.6" fill="#18122B" />
+          <rect x="21.6" y="14.5" width="3.2" height="5.8" rx="1.6" fill="#18122B" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">KIRO <span>MACROPAD STUDIO</span><em class="unofficial-tag">UNOFFICIAL</em></div>
+        <div class="brand-sub" id="deviceSubtitle">Connecting to Mir T10+...</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="keymap" role="tab">
+        <span class="tab-dot"></span>Keymap
+      </button>
+      <button class="nav-tab" data-tab="macros" role="tab">
+        <span class="tab-dot"></span>Macros
+      </button>
+      <button class="nav-tab" data-tab="lighting" role="tab">
+        <span class="tab-dot"></span>Lighting
+      </button>
+      <button class="nav-tab" data-tab="presets" role="tab">
+        <span class="tab-dot"></span>Presets &amp; Backup
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="status-pill" id="connectionPill">
+        <span class="pulse-dot"></span>
+        <span id="connectionText">接続確認中</span>
+      </div>
+      <button class="btn btn-ghost" id="btnLiveTest" title="実機のキー押下をリアルタイムにハイライト表示">
+        <span class="live-indicator"></span>Live Test
+      </button>
+      <button class="btn btn-ghost" id="btnRefresh" title="実機から最新状態を再読み込み">↻ Sync</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left / Top Hardware Stage -->
+    <section class="hardware-stage">
+      <div class="stage-header">
+        <div class="layer-bar" id="layerBar">
+          <button class="layer-btn active" data-layer="0">Layer 0 <span>Main</span></button>
+          <button class="layer-btn" data-layer="1">Layer 1 <span>Fn / Sub</span></button>
+          <button class="layer-btn" data-layer="2">Layer 2 <span>Custom A</span></button>
+          <button class="layer-btn" data-layer="3">Layer 3 <span>Custom B</span></button>
+        </div>
+        <div class="stage-toggles">
+          <label class="mini-toggle" title="キーキャップ上のKIROゴースト絵柄表示">
+            <input type="checkbox" id="toggleGhostArt" checked />
+            <span>KIRO Art</span>
+          </label>
+          <span class="backup-badge" id="backupBadge" title="初回接続時に実機の初期設定を自動バックアップ済み">🛡 Auto-Backup OK</span>
+        </div>
+      </div>
+
+      <!-- Physical KIRO 10-Key Macropad Visual -->
+      <div class="device-frame-wrap">
+        <div class="usb-cable" aria-hidden="true">
+          <div class="usb-cord"></div>
+          <div class="usb-plug"></div>
+        </div>
+
+        <div class="macropad-chassis" id="macropadChassis">
+          <!-- Left 3x3 Purple Grid with KIRO Ghost Artwork -->
+          <div class="pad-grid-shell">
+            <div class="rgb-underglow" id="rgbUnderglow"></div>
+            <div class="pad-grid-3x3" id="padGrid3x3">
+              <!-- Keys rendered by JS (per-keycap KIRO ghost print) -->
+            </div>
+          </div>
+
+          <!-- Right Column: Rotary Encoder + Black Key -->
+          <div class="pad-right-col">
+            <div class="encoder-zone">
+              <div class="encoder-actions">
+                <button class="enc-dir-btn" id="btnEncCCW" data-target="enc-ccw" title="ノブ左回し (CCW)">
+                  <span class="enc-arrow">↺</span>
+                  <span class="enc-label" id="lblEncCCW">Vol -</span>
+                </button>
+                <button class="enc-dir-btn" id="btnEncCW" data-target="enc-cw" title="ノブ右回し (CW)">
+                  <span class="enc-arrow">↻</span>
+                  <span class="enc-label" id="lblEncCW">Vol +</span>
+                </button>
+              </div>
+              <button class="encoder-knob" id="btnEncPush" data-row="0" data-col="3" title="ノブ押し込み (Row 0, Col 3)">
+                <span class="knob-knurl"></span>
+                <span class="knob-face">
+                  <span class="knob-tag">PUSH</span>
+                  <span class="knob-val" id="lblEncPush">D</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="black-key-zone">
+              <div class="rgb-underglow-single" id="rgbUnderglowSingle"></div>
+              <button class="keycap keycap-black" id="btnBlackKey" data-row="2" data-col="3" title="右下ブラックキー (Row 2, Col 3)">
+                <span class="key-coord">2,3</span>
+                <span class="key-label" id="lblBlackKey">D</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Slot Quick Bar -->
+      <div class="selection-bar">
+        <div class="selection-info">
+          <span class="selection-badge" id="selSlotBadge">KEY (0, 0) · L0</span>
+          <div class="selection-current">
+            <span class="sel-label" id="selCurrentLabel">A</span>
+            <code class="sel-qmk" id="selCurrentQmk">KC_A (0x0004)</code>
+          </div>
+        </div>
+        <div class="selection-controls">
+          <button class="btn btn-primary" id="btnCaptureKey">⌨ キーを押して割り当て</button>
+          <button class="btn btn-ghost" id="btnAssignTrns" title="下位レイヤーを透過 (KC_TRNS)">▽ 透過</button>
+          <button class="btn btn-ghost" id="btnAssignNone" title="無効化 (KC_NO)">⊘ クリア</button>
+        </div>
+      </div>
+
+      <!-- Live Tester Log (visible when Live Test ON) -->
+      <div class="live-panel hidden" id="livePanel">
+        <div class="live-panel-head">
+          <span>🟢 Live Matrix Tester 稼働中 — 実機のキーを押すと上のキーキャップが反応します</span>
+          <button class="btn-link" id="btnClearLiveLog">ログ消去</button>
+        </div>
+        <div class="live-log" id="liveLog">待機中...</div>
+      </div>
+    </section>
+
+    <!-- Right / Bottom Editor Panel -->
+    <section class="editor-panel">
+      <!-- TAB 1: KEYMAP -->
+      <div class="tab-pane active" id="pane-keymap">
+        <div class="card shortcut-builder">
+          <div class="card-title-row">
+            <h3>⚡ 1キーショートカットビルダー <span class="hint">（マクロ枠を消費せず1キーへ直接書込）</span></h3>
+          </div>
+          <div class="builder-row">
+            <div class="mod-toggles">
+              <label class="mod-chip"><input type="checkbox" id="modCtrl" /><span>Ctrl</span></label>
+              <label class="mod-chip"><input type="checkbox" id="modShift" /><span>Shift</span></label>
+              <label class="mod-chip"><input type="checkbox" id="modAlt" /><span>Alt</span></label>
+              <label class="mod-chip"><input type="checkbox" id="modGui" /><span>Win / Cmd</span></label>
+            </div>
+            <span class="plus-sign">+</span>
+            <select class="select-input" id="builderBaseKey"></select>
+            <button class="btn btn-primary" id="btnApplyShortcut">選択キーへ割当</button>
+          </div>
+        </div>
+
+        <div class="card picker-card">
+          <div class="picker-toolbar">
+            <div class="cat-pills" id="catPills"></div>
+            <input type="search" class="search-input" id="keySearch" placeholder="キー検索 (例: Ctrl, Vol, MO, M0, F12)..." />
+          </div>
+          <div class="key-picker-grid" id="keyPickerGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MACROS -->
+      <div class="tab-pane" id="pane-macros">
+        <div class="macro-layout">
+          <div class="card macro-sidebar">
+            <div class="card-title-row">
+              <h3>Macro Slots</h3>
+              <span class="mono-muted" id="macroMemText">0 / 3303 B</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="macroMemBar"></div></div>
+            <div class="macro-slot-list" id="macroSlotList"></div>
+          </div>
+
+          <div class="card macro-editor">
+            <div class="card-title-row">
+              <h3 id="macroEditorTitle">Macro M0</h3>
+              <div class="btn-group">
+                <button class="btn btn-ghost" id="btnAssignMacroToKey">選択キーへ M0 を割当</button>
+                <button class="btn btn-primary" id="btnSaveMacros">実機へ保存</button>
+              </div>
+            </div>
+
+            <div class="macro-templates">
+              <span class="hint">クイックテンプレート:</span>
+              <button class="chip-btn" data-tpl="copy">Copy (Ctrl+C)</button>
+              <button class="chip-btn" data-tpl="paste">Paste (Ctrl+V)</button>
+              <button class="chip-btn" data-tpl="kiro_spec">Text: /spec</button>
+              <button class="chip-btn" data-tpl="git_status">Text: git status + Enter</button>
+              <button class="chip-btn" data-tpl="clear">クリア</button>
+            </div>
+
+            <div class="macro-steps" id="macroSteps"></div>
+
+            <div class="macro-add-bar">
+              <button class="btn btn-ghost" data-add-step="down">+ Down (押下)</button>
+              <button class="btn btn-ghost" data-add-step="tap">+ Tap (単押し)</button>
+              <button class="btn btn-ghost" data-add-step="up">+ Up (離す)</button>
+              <button class="btn btn-ghost" data-add-step="text">+ Text (文字列)</button>
+              <button class="btn btn-ghost" data-add-step="delay">+ Delay (待機ms)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIGHTING -->
+      <div class="tab-pane" id="pane-lighting">
+        <div class="lighting-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>✨ KIRO カラープリセット</h3>
+              <button class="btn btn-primary" id="btnSaveLighting">EEPROM に永続保存</button>
+            </div>
+            <p class="muted-note">スライダーやプリセット変更は実機 LED に即時反映されます。USB を抜いても維持したい場合は「EEPROM に永続保存」を押してください。</p>
+            <div class="color-preset-grid" id="colorPresetGrid"></div>
+
+            <div class="lighting-controls">
+              <div class="control-row">
+                <label for="rgbEffectSelect">エフェクトモード (<span id="effectCountLabel">42</span>種対応)</label>
+                <select class="select-input" id="rgbEffectSelect"></select>
+              </div>
+
+              <div class="control-row color-picker-row">
+                <label for="rgbHexPicker">ベースカラー</label>
+                <div class="hex-wrap">
+                  <input type="color" id="rgbHexPicker" value="#9046FF" />
+                  <code id="rgbHsvReadout">H:192 S:240 V:150</code>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <label>色相 Hue <span id="valHue">192</span></label>
+                <input type="range" id="rngHue" min="0" max="255" value="192" class="hue-slider" />
+              </div>
+              <div class="slider-row">
+                <label>彩度 Saturation <span id="valSat">240</span></label>
+                <input type="range" id="rngSat" min="0" max="255" value="240" />
+              </div>
+              <div class="slider-row">
+                <label>輝度 Brightness <span id="valVal">150</span></label>
+                <input type="range" id="rngVal" min="0" max="255" value="150" />
+              </div>
+              <div class="slider-row">
+                <label>アニメーション速度 Speed <span id="valSpeed">96</span></label>
+                <input type="range" id="rngSpeed" min="0" max="255" value="96" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card hardware-spec-card">
+            <h3>📡 デバイス &amp; LED テレメトリ</h3>
+            <dl class="spec-list" id="deviceSpecList"></dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PRESETS & BACKUP -->
+      <div class="tab-pane" id="pane-presets">
+        <div class="card">
+          <div class="card-title-row">
+            <h3>👻 KIRO 仕様プリセット</h3>
+            <label class="mini-toggle">
+              <input type="checkbox" id="chkApplyPresetLighting" checked />
+              <span>ライティングも同時に適用</span>
+            </label>
+          </div>
+          <div class="preset-grid" id="builtInPresetGrid"></div>
+        </div>
+
+        <div class="presets-bottom-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>💾 プロファイル保存 / JSON エクスポート</h3>
+            </div>
+            <div class="save-profile-form">
+              <input type="text" class="text-input" id="inpProfileName" placeholder="プロファイル名 (例: AWS作業用)" />
+              <input type="text" class="text-input" id="inpProfileDesc" placeholder="メモ（任意）" />
+              <div class="btn-group">
+                <button class="btn btn-primary" id="btnSaveProfile">現在の実機設定を保存</button>
+                <button class="btn btn-ghost" id="btnExportJson">JSON ダウンロード</button>
+                <label class="btn btn-ghost file-btn">
+                  JSON インポート
+                  <input type="file" id="inpImportJson" accept=".json" hidden />
+                </label>
+              </div>
+            </div>
+            <div class="saved-list" id="userProfileList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>🛡 バックアップ &amp; 工場出荷復元</h3>
+              <button class="btn btn-ghost" id="btnCreateBackup">+ 手動スナップショット</button>
+            </div>
+            <p class="muted-note">初回接続時の実機設定は <code>backups/</code> に保護保存されています。いつでも元の状態へ安全に戻せます。</p>
+            <div class="saved-list" id="backupList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Key Capture Modal -->
+  <div class="modal-backdrop hidden" id="captureModal">
+    <div class="modal-card">
+      <div class="modal-ghost">👻</div>
+      <h3>キーボード入力をキャプチャ中...</h3>
+      <p>割り当てたいキー、またはショートカット（例: <code>Ctrl+Shift+P</code>）を PC キーボードで押してください。</p>
+      <div class="capture-preview" id="capturePreview">キー入力待ち...</div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnCancelCapture">キャンセル (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <footer class="app-footer">
+    <span>Unofficial community configurator for Kiro 10-Key Macropad (Mir T10+) · Vial Protocol v6 compatible</span>
+    <span>Not affiliated with, endorsed by, or sponsored by Amazon Web Services, Inc. · Localhost-only (127.0.0.1)</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
